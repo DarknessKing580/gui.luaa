@@ -1,0 +1,33 @@
+local Players = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+-- ID da gamepass de Fast Auto Clicker
+local GAMEPASS_ID = 12345678 -- Substitua pelo ID da sua gamepass
+
+-- Função que ativa o benefício
+local function enableFastClicker(player)
+    -- Aqui você define a velocidade do auto clicker
+    local stats = player:FindFirstChild("Stats")
+    if stats and stats:FindFirstChild("ClickSpeed") then
+        stats.ClickSpeed.Value = 0.1 -- Clique a cada 0.1s (mais rápido)
+    end
+end
+
+-- Sempre que um jogador entrar no jogo
+Players.PlayerAdded:Connect(function(player)
+    local hasPass = false
+
+    -- Se quiser, você pode checar se o jogador comprou a gamepass
+    local success, result = pcall(function()
+        return MarketplaceService:UserOwnsGamePassAsync(player.UserId, GAMEPASS_ID)
+    end)
+
+    if success and result then
+        hasPass = true
+    end
+
+    -- Se o jogador tiver a gamepass OU se você quiser liberar para todos
+    if hasPass or true then -- <<< coloque "true" para sempre ativar
+        enableFastClicker(player)
+    end
+end)
